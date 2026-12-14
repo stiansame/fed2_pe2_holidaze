@@ -21,6 +21,12 @@ export default function VenueBooking({ venue }) {
   const formId = useId();
   const titleId = useId();
   const summary = staySummary(venue, stay);
+  const highlights = [
+    venue.rating > 0 && `★ ${venue.rating}`,
+    venue.maxGuests > 0 &&
+      `Up to ${venue.maxGuests} ${venue.maxGuests === 1 ? "guest" : "guests"}`,
+    venue.location?.city?.trim(),
+  ].filter(Boolean);
 
   /**
    * Opens the mobile reservation dialog and activates its scroll handling.
@@ -53,7 +59,7 @@ export default function VenueBooking({ venue }) {
   return (
     <aside
       aria-label="Stay summary"
-      className="min-w-0 lg:sticky lg:top-6 lg:overflow-hidden lg:rounded-xl lg:border lg:border-border lg:bg-surface"
+      className="booking-card min-w-0 lg:sticky lg:top-6 lg:overflow-hidden lg:rounded-2xl lg:bg-surface"
     >
       <dialog
         ref={dialog}
@@ -89,7 +95,7 @@ export default function VenueBooking({ venue }) {
             <Icon name="close" />
           </button>
         </div>
-        <div className="booking-price-header hidden bg-primary p-6 text-surface lg:block">
+        <div className="booking-price-header hidden bg-primary bg-linear-135 from-primary to-cyan-700 p-6 text-surface lg:block">
           <p className="text-small font-semibold">Your stay</p>
           <p className="mt-2 text-h3 font-semibold" aria-live="polite">
             {summary.error
@@ -102,7 +108,25 @@ export default function VenueBooking({ venue }) {
               {formatVenuePrice(venue.price)}
             </p>
           )}
+          {highlights.length > 0 && (
+            <p className="mt-3 flex flex-wrap gap-x-2 text-small">
+              {highlights.map((item, index) => (
+                <span key={item} className="whitespace-nowrap">
+                  {index > 0 && (
+                    <span aria-hidden="true" className="mr-2">
+                      ·
+                    </span>
+                  )}
+                  {item}
+                </span>
+              ))}
+            </p>
+          )}
         </div>
+        <p className="booking-policy hidden items-center gap-2 bg-tint px-6 py-3 text-small text-text lg:flex">
+          <Icon name="check" className="size-4 shrink-0 text-success" />
+          Change or cancel any time before check-in
+        </p>
         <AvailabilityCalendar
           bookings={venue.bookings}
           maxGuests={venue.maxGuests}

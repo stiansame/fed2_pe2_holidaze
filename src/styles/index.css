@@ -409,3 +409,12 @@
     transform: translateY(-0.5rem);
   }
 }
+
+/* A soft, deep shadow lifts the desktop booking card off the page. */
+@media (width >= 64rem) {
+  .booking-card {
+    box-shadow:
+      0 20px 45px -15px rgb(15 23 42 / 35%),
+      0 4px 10px -4px rgb(15 23 42 / 10%);
+  }
+}
