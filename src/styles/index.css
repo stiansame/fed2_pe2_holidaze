@@ -232,7 +232,7 @@
 /* Reduce calendar spacing and scale date cells to the available mobile height. */
 @media (width < 64rem) {
   .compact-calendar [aria-label="Night availability"] {
-    gap: 2px;
+    row-gap: 2px;
   }
 
   .compact-calendar [aria-label="Night availability"] > span {
@@ -248,6 +248,15 @@
     width: 36px;
     height: 36px;
   }
+}
+
+/* Booked nights are striped as well as red, so they do not rely on colour alone. */
+.booked-night {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-danger) 14%, transparent) 0 6px,
+    color-mix(in srgb, var(--color-danger) 5%, transparent) 6px 12px
+  );
 }
 
 /* Reuse the booking dialog as a regular, always-visible panel on desktop. */
