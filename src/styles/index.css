@@ -82,7 +82,7 @@
   /* Shared hover and focus treatment for cards that link as a whole. */
   .card-interactive {
     transition-property: translate, box-shadow;
-    @apply shadow-sm duration-200 hover:shadow-xl focus-within:shadow-xl motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1 motion-reduce:transition-none;
+    @apply shadow-sm duration-300 hover:shadow-[0_18px_36px_-14px_rgb(15_23_42/35%),0_4px_10px_-4px_rgb(15_23_42/12%)] focus-within:shadow-[0_18px_36px_-14px_rgb(15_23_42/35%),0_4px_10px_-4px_rgb(15_23_42/12%)] motion-safe:hover:-translate-y-1.5 motion-safe:focus-within:-translate-y-1.5 motion-reduce:transition-none;
   }
 
   /* Shared surface, border, spacing and safe area for mobile account and booking bars. */
@@ -232,7 +232,7 @@
 /* Reduce calendar spacing and scale date cells to the available mobile height. */
 @media (width < 64rem) {
   .compact-calendar [aria-label="Night availability"] {
-    gap: 2px;
+    row-gap: 2px;
   }
 
   .compact-calendar [aria-label="Night availability"] > span {
@@ -250,6 +250,15 @@
   }
 }
 
+/* Booked nights are striped as well as red, so they do not rely on colour alone. */
+.booked-night {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-danger) 14%, transparent) 0 6px,
+    color-mix(in srgb, var(--color-danger) 5%, transparent) 6px 12px
+  );
+}
+
 /* Reuse the booking dialog as a regular, always-visible panel on desktop. */
 @media (width >=64rem) {
   .venue-booking-panel {
@@ -265,6 +274,17 @@
 /* A restrained boost for listing and hero photos; text and badges stay unchanged. */
 .venue-photo {
   filter: saturate(1.08) contrast(1.04);
+}
+
+/* Listing photos zoom gently inside their frame while a card is hovered or focused. */
+@media (prefers-reduced-motion: no-preference) {
+  .card-interactive .venue-photo {
+    transition: scale 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .card-interactive:is(:hover, :focus-within) .venue-photo {
+    scale: 1.1;
+  }
 }
 
 /* Give all three logo panels the same looping timing and depth. */
@@ -398,5 +418,14 @@
   from {
     opacity: 0;
     transform: translateY(-0.5rem);
+  }
+}
+
+/* A soft, deep shadow lifts the desktop booking card off the page. */
+@media (width >= 64rem) {
+  .booking-card {
+    box-shadow:
+      0 20px 45px -15px rgb(15 23 42 / 35%),
+      0 4px 10px -4px rgb(15 23 42 / 10%);
   }
 }

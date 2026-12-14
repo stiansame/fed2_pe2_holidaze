@@ -128,6 +128,7 @@
 /* A sandy price header replaces the solid booking colour in Sunny Mode. */
 [data-theme="sunny"] .booking-price-header {
   background-color: #faedcf;
+  background-image: none;
   color: var(--color-text);
   box-shadow: inset 0 3px var(--color-accent);
 }
@@ -151,14 +152,5 @@
 
   [data-theme="sunny"] .theme-toggle svg {
     transform: rotate(45deg);
-  }
-
-  /* A smaller lift and slower shadow transition make card hover gentler. */
-  [data-theme="sunny"] .card-interactive {
-    transition-duration: 300ms;
-  }
-
-  [data-theme="sunny"] .card-interactive:is(:hover, :focus-within) {
-    translate: 0 -2px;
   }
 }

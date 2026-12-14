@@ -25,17 +25,20 @@ const fullDate = new Intl.DateTimeFormat("en-GB", {
 
 // Night styles shared by the date cells and the legend, so the two always match.
 const cellStyles = {
-  available: "text-text hover:bg-tint",
+  available: "mx-0.5 rounded-md text-text hover:bg-tint",
+  // Nights inside a stay join into one band; the first and last night are filled.
   selected: "bg-success/15 font-semibold text-success",
-  booked: "bg-danger/10 text-danger",
-  past: "bg-calendar-past text-calendar-past-text line-through",
-  unavailable: "bg-border/50 text-muted",
+  edge: "bg-success font-bold text-surface",
+  booked: "booked-night mx-0.5 rounded-md text-danger line-through",
+  // Past nights and nights that would cross a booking share one muted look.
+  past: "mx-0.5 rounded-md text-calendar-past-text opacity-50",
+  unavailable: "mx-0.5 rounded-md text-calendar-past-text opacity-50",
 };
 
 /**
  * Shows each calendar state as a small date box with its name.
  * @param {object} props Component props.
- * @param {[string, string, string][]} props.items Label, cellStyles key and extra box classes.
+ * @param {[string, string][]} props.items Label and box classes for each state.
  * @returns {import('react').ReactNode}
  */
 function CalendarLegend({ items }) {
@@ -44,11 +47,11 @@ function CalendarLegend({ items }) {
       aria-label="Calendar legend"
       className="flex flex-wrap gap-x-4 gap-y-2 text-caption text-text"
     >
-      {items.map(([label, state, extra]) => (
+      {items.map(([label, boxClass]) => (
         <li key={label} className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className={`flex size-7 items-center justify-center rounded text-caption ${cellStyles[state]} ${extra}`}
+            className={`flex size-7 items-center justify-center text-caption ${boxClass}`}
           >
             12
           </span>
@@ -246,7 +249,7 @@ export default function AvailabilityCalendar({
             </p>
           )}
           <div
-            className="grid grid-cols-7 gap-1 text-center text-caption"
+            className="grid grid-cols-7 gap-y-1 text-center text-caption"
             role="group"
             aria-label="Night availability"
           >
@@ -270,20 +273,34 @@ export default function AvailabilityCalendar({
               const selected = readOnly
                 ? Boolean(from && to && date >= from && date < to)
                 : date === from || date === to || (date > from && date < to);
-              const stateClass =
-                cellStyles[
-                  readOnly && selected
-                    ? "selected"
-                    : past
+              const lastNight = to ? (readOnly ? addDays(to, -1) : to) : from;
+              const column = (offset + i) % 7;
+              const inRange = readOnly ? selected : selected && !past;
+              const isStart = date === from;
+              const isEnd = date === lastNight;
+              const stateClass = inRange
+                ? `${isStart || isEnd ? cellStyles.edge : cellStyles.selected} ${
+                    isStart && isEnd
+                      ? "rounded-full"
+                      : isStart
+                        ? "rounded-l-full"
+                        : isEnd
+                          ? "rounded-r-full"
+                          : column === 0
+                            ? "rounded-l-md"
+                            : column === 6
+                              ? "rounded-r-md"
+                              : ""
+                  }`
+                : cellStyles[
+                    past
                       ? "past"
                       : booked
                         ? "booked"
-                        : selected
-                          ? "selected"
-                          : disabled
-                            ? "unavailable"
-                            : "available"
-                ];
+                        : disabled
+                          ? "unavailable"
+                          : "available"
+                  ];
               return (
                 <button
                   type="button"
@@ -293,7 +310,7 @@ export default function AvailabilityCalendar({
                   aria-pressed={selected}
                   aria-label={`${fullDate.format(new Date(date))}: ${readOnly && selected ? "This booking" : past ? "Past, unavailable" : booked ? "Booked night" : disabled ? "Unavailable for this stay" : "Available night"}${!readOnly && choosingEnd && !disabled ? ", checkout available" : ""}`}
                   aria-current={date === today ? "date" : undefined}
-                  className={`flex min-h-11 items-center justify-center rounded ${readOnly ? "disabled:cursor-default" : "disabled:cursor-not-allowed"} ${stateClass} ${readOnly ? (selected ? "ring-1 ring-success" : "") : date === from || date === to ? "ring-2 ring-success" : ""}`}
+                  className={`flex min-h-11 items-center justify-center ${readOnly ? "disabled:cursor-default" : "disabled:cursor-not-allowed"} ${stateClass}`}
                 >
                   {i + 1}
                 </button>
@@ -304,18 +321,18 @@ export default function AvailabilityCalendar({
             items={
               readOnly
                 ? [
-                    ["This booking", "selected", "ring-1 ring-success"],
-                    ["Other bookings", "booked", ""],
-                    ["Past", "past", ""],
+                    ["This booking", `${cellStyles.edge} rounded-full`],
+                    ["Other bookings", cellStyles.booked],
+                    ["Past", cellStyles.past],
                   ]
                 : [
-                    ["Available", "available", "ring-1 ring-inset ring-border"],
-                    ["Selected", "selected", "ring-2 ring-inset ring-success"],
-                    ["Booked", "booked", ""],
-                    ["Past", "past", ""],
-                    ...(from && !to
-                      ? [["Not available for this stay", "unavailable", ""]]
-                      : []),
+                    [
+                      "Available",
+                      `${cellStyles.available} ring-1 ring-inset ring-border`,
+                    ],
+                    ["Selected", `${cellStyles.edge} rounded-full`],
+                    ["Booked", cellStyles.booked],
+                    ["Unavailable", cellStyles.unavailable],
                   ]
             }
           />
