@@ -1,5 +1,7 @@
+import { sizedImage } from "../../utils/media.js";
+
 const fallbackImage =
-  "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85";
+  "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=70";
 
 /**
  * Displays the chosen hero background, headline and supplied search form.
@@ -15,7 +17,7 @@ export default function HomeHero({ image, children }) {
       className="relative isolate overflow-hidden rounded-lg bg-text text-surface"
     >
       <img
-        src={image || fallbackImage}
+        src={sizedImage(image || fallbackImage, 1600)}
         alt=""
         fetchPriority="high"
         onError={(event) => {

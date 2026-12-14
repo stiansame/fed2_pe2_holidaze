@@ -4,7 +4,14 @@ Accommodation booking frontend for the Noroff FED2 Project Exam, built with the 
 
 Browse and search accommodation, check availability and manage bookings. Venue managers can create listings and view an overview of their own venues and bookings.
 
-[Live website](https://holidaze-fed2-pe2-stiansame.netlify.app/) · [Repository](https://github.com/stiansame/fed2_pe2_holidaze)
+For _Portfolio 2_ the project was improved based on the examiner's feedback, and the venue cards, booking card and calendar got a visual upgrade on top. The graded version is kept as it was, so both can be compared.
+
+| Version | Live site | Code |
+| --- | --- | --- |
+| Improved (`main`) | [holidaze-v2-stiansame](https://holidaze-v2-stiansame.netlify.app/) | [main](https://github.com/stiansame/fed2_pe2_holidaze) |
+| Graded (`innlevert`) | [holidaze-fed2-pe2-stiansame](https://holidaze-fed2-pe2-stiansame.netlify.app/) | [innlevert](https://github.com/stiansame/fed2_pe2_holidaze/tree/innlevert) |
+
+[All changes since grading](https://github.com/stiansame/fed2_pe2_holidaze/compare/innlevert...main)
 
 ## 🛠️ Stack
 
@@ -104,7 +111,7 @@ These manual steps use the live Noroff API: reservations and venue changes are r
 
 ## 🌐 Deployment
 
-Netlify builds from `main`. The root `netlify.toml` sets Node.js 24, runs lint and build, publishes `dist/` and handles direct links to React routes.
+Netlify builds from `main`. The graded site builds from the `innlevert-live` branch, which points to the graded commit (tag `innlevert`). The root `netlify.toml` sets Node.js 24, runs lint and build, publishes `dist/` and handles direct links to React routes.
 
 Set `VITE_NOROFF_API_KEY` in Netlify with the Builds scope and redeploy after changing it.
 
@@ -164,6 +171,19 @@ Set `VITE_NOROFF_API_KEY` in Netlify with the Builds scope and redeploy after ch
 ✦ **Profile customisation:** edit the profile bio and banner as well as the required avatar.  
 ✦ **Become a host later:** existing customer accounts can enable venue-manager access without registering again.  
 ✦ **Function documentation:** all project functions are described in the [Function reference](documentation/Function%20reference.md), including how they relate to one another. Named functions also have English JSDoc in the source code; small inline callbacks are covered by their owning function.
+
+## 📝 Feedback and improvements
+
+The examiner's feedback asked for one shared toast for success messages and a clearer calendar legend. Both are fixed, and the venue cards, booking card and calendar also got a visual upgrade, and the site loads faster. Each row has the feedback or reason, what I did and a link to the commit.
+
+| Improvement | Feedback or reason | What I did | Commit |
+| --- | --- | --- | --- |
+| **1.** One shared toast | <sub>"Consider one shared toast component for success messages."</sub> | <sub>One toast is shared by the whole app and used after login, register, booking, editing a booking, creating, editing and deleting a venue and updating the profile. It stays across page changes, pauses while hovered or focused, closes after five seconds and has a close button. Screen readers hear it through a `role="status"` region.</sub> | [da1ee52](https://github.com/stiansame/fed2_pe2_holidaze/commit/da1ee52) |
+| **2.** Calendar legend with coloured boxes | <sub>"The legend that explains the calendar is hard to read and not UX friendly, rather use coloured boxes."</sub> | <sub>The line of text that named the colours is replaced by a legend with a small date box for each state: available, selected, booked, past and, while picking a check-out date, not available for this stay. The boxes use the same styles as the calendar cells, so the two always match.</sub> | [7c4feb4](https://github.com/stiansame/fed2_pe2_holidaze/commit/7c4feb4) |
+| **3.** Calendar with one connected stay and striped booked nights | <sub>_Not from the feedback._ The selected nights were separate boxes, and booked nights were only told apart by colour.</sub> | <sub>The selected stay is drawn as one connected band, with the first and last night filled. Booked nights are striped and struck through as well as red, so they do not rely on colour alone. Past nights and nights that would cross a booking share one muted look, with no strike-through and no background.</sub> | [315a003](https://github.com/stiansame/fed2_pe2_holidaze/commit/315a003) |
+| **4.** Booking card that stands out | <sub>_Not from the feedback._ The booking card on the venue page looked like the rest of the page.</sub> | <sub>On desktop the price header has a blue gradient, the card a soft deep shadow, and the header shows the rating, how many guests fit and the city. A line under it says the booking can be changed or cancelled any time before check-in.</sub> | [f50f1fd](https://github.com/stiansame/fed2_pe2_holidaze/commit/f50f1fd) |
+| **5.** Venue cards: price pill, photo zoom and a clearer lift | <sub>_Not from the feedback._ The price was a line of text under the title, and the hover effect was hard to notice.</sub> | <sub>The price per night is a pill in the lower left corner of the photo. On hover or focus the photo zooms to 110 % inside its frame and the card lifts 6 px with a deeper shadow. Both effects are off for users who prefer reduced motion.</sub> | [cd0299f](https://github.com/stiansame/fed2_pe2_holidaze/commit/cd0299f) |
+| **6.** Faster loading and better SEO | <sub>_Not from the feedback._ My own Lighthouse run showed slow loading of the largest photo, layout shifts while lists loaded and a missing `robots.txt`.</sub> | <sub>Added `robots.txt`. The first venue photos load first and every photo is requested at the size it is shown. Fonts are served from the site itself instead of Google Fonts. The main area keeps a stable height so the footer does not jump, pages load as separate files the first time they are opened, and built files are cached for a year.</sub> | TBD |
 
 ## 🎨 Design and resources
 

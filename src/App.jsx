@@ -1,23 +1,30 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home.jsx";
-import NotFound from "./pages/NotFound.jsx";
-import VenueBookings from "./pages/VenueBookings.jsx";
-import ManagerBookingDetails from "./pages/ManagerBookingDetails.jsx";
 import Layout from "./components/layout/Layout.jsx";
-import AuthForm from "./pages/AuthForm.jsx";
 import RequireAuth from "./auth/RequireAuth.jsx";
-import Profile from "./pages/Profile.jsx";
-import Venues from "./pages/Venues.jsx";
-import VenueDetails from "./pages/VenueDetails.jsx";
-import BookingReview from "./pages/BookingReview.jsx";
-import BookingConfirmation from "./pages/BookingConfirmation.jsx";
 import AccountLayout from "./components/layout/AccountLayout.jsx";
-import MyStays from "./pages/MyStays.jsx";
-import BookingEdit from "./pages/BookingEdit.jsx";
-import PublicProfile from "./pages/PublicProfile.jsx";
-import MyVenues from "./pages/MyVenues.jsx";
-import CreateVenue from "./pages/CreateVenue.jsx";
-import EditVenue from "./pages/EditVenue.jsx";
+
+// Pages load on first visit; Home stays in the main bundle for a fast first paint.
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+const VenueBookings = lazy(() => import("./pages/VenueBookings.jsx"));
+const ManagerBookingDetails = lazy(
+  () => import("./pages/ManagerBookingDetails.jsx"),
+);
+const AuthForm = lazy(() => import("./pages/AuthForm.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
+const Venues = lazy(() => import("./pages/Venues.jsx"));
+const VenueDetails = lazy(() => import("./pages/VenueDetails.jsx"));
+const BookingReview = lazy(() => import("./pages/BookingReview.jsx"));
+const BookingConfirmation = lazy(
+  () => import("./pages/BookingConfirmation.jsx"),
+);
+const MyStays = lazy(() => import("./pages/MyStays.jsx"));
+const BookingEdit = lazy(() => import("./pages/BookingEdit.jsx"));
+const PublicProfile = lazy(() => import("./pages/PublicProfile.jsx"));
+const MyVenues = lazy(() => import("./pages/MyVenues.jsx"));
+const CreateVenue = lazy(() => import("./pages/CreateVenue.jsx"));
+const EditVenue = lazy(() => import("./pages/EditVenue.jsx"));
 
 /**
  * Defines public, signed-in and manager-only routes.

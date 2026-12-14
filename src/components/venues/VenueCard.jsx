@@ -12,9 +12,10 @@ import { formatLocation, formatPrice } from "../../utils/venue.js";
  * @param {object} props.venue Venue data.
  * @param {Function} props.onImageError Reports a failed cover image.
  * @param {import('react').ReactNode} props.actions Additional actions rendered in the shared layout.
+ * @param {boolean} [props.priority] Loads the cover photo first, for cards above the fold.
  * @returns {import('react').ReactNode}
  */
-export default function VenueCard({ venue, onImageError, actions }) {
+export default function VenueCard({ venue, onImageError, actions, priority }) {
   const headingId = `venue-heading-${useId()}`;
   const routeLocation = useLocation();
   const { search } = routeLocation;
@@ -35,6 +36,7 @@ export default function VenueCard({ venue, onImageError, actions }) {
             key={venue.media?.[0]?.url || "missing"}
             media={venue.media?.[0]}
             name={name}
+            priority={priority}
             className="h-65 rounded-t-lg"
             imageClass="venue-photo object-cover"
             onImageError={() => onImageError?.(venue.id)}

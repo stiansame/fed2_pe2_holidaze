@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import DocumentTitle from "../DocumentTitle.jsx";
 import { matchPath, Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import BackToTop from "../BackToTop.jsx";
 import PageErrorBoundary from "../PageErrorBoundary.jsx";
+import Loading from "../Loading.jsx";
 
 const titles = {
   "/": "Home",
@@ -34,10 +36,12 @@ export default function Layout() {
       <main
         id="main-content"
         tabIndex={-1}
-        className={`mx-auto w-full max-w-360 flex-1 ${isVenueDetails || isAccount || pathname === "/" ? "p-4 md:p-8" : "p-6 md:p-16"} has-[.not-found]:p-6 md:has-[.not-found]:p-16`}
+        className={`mx-auto w-full max-w-360 min-h-dvh flex-1 ${isVenueDetails || isAccount || pathname === "/" ? "p-4 md:p-8" : "p-6 md:p-16"} has-[.not-found]:p-6 md:has-[.not-found]:p-16`}
       >
         <PageErrorBoundary key={pathname}>
-          <Outlet />
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
         </PageErrorBoundary>
       </main>
       <Footer />
