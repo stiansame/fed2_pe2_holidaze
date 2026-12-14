@@ -2,6 +2,8 @@ import DocumentTitle from "../components/DocumentTitle.jsx";
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.js";
+import { useToast } from "../components/toast/ToastContext.js";
+import { messages } from "../constants/messages.js";
 import { createVenue } from "../api/venues.js";
 import VenueForm from "../components/venues/VenueForm.jsx";
 
@@ -12,6 +14,7 @@ import VenueForm from "../components/venues/VenueForm.jsx";
 export default function CreateVenue() {
   const { request } = useAuth();
   const navigate = useNavigate();
+  const showToast = useToast();
   const active = useRef(true);
   useEffect(() => {
     active.current = true;
@@ -27,8 +30,9 @@ export default function CreateVenue() {
         onCancel={() => navigate(-1)}
         onSave={async (form) => {
           const venue = await createVenue(request, form);
-          if (active.current)
-            navigate(`/venues/${encodeURIComponent(venue.id)}`, {
+          if (!active.current) return;
+          showToast(messages.venueCreated);
+          navigate(`/venues/${encodeURIComponent(venue.id)}`, {
               replace: true,
             });
         }}

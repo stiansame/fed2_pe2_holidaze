@@ -36,9 +36,6 @@ export default function BookingConfirmation() {
       {!booking && !error && <Loading>Loading your reservation…</Loading>}
       {booking && (
         <>
-          <p role="status" className="text-success">
-            {messages.reservationSaved}
-          </p>
           <h2 className="text-h3 font-semibold wrap-anywhere">
             {booking.venue?.name || "Your stay"}
           </h2>

@@ -2,6 +2,7 @@ import { messages } from "../../constants/messages.js";
 import { useId, useRef } from "react";
 import useSubmit from "../../hooks/useSubmit.js";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "../toast/ToastContext.js";
 import { useAuth } from "../../auth/AuthContext.js";
 import { deleteVenue } from "../../api/venues.js";
 import Icon from "../Icon.jsx";
@@ -16,6 +17,7 @@ import Icon from "../Icon.jsx";
 export default function DeleteVenue({ venue, onDeleted }) {
   const { user, request } = useAuth();
   const navigate = useNavigate();
+  const showToast = useToast();
   const dialog = useRef(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -36,12 +38,9 @@ export default function DeleteVenue({ venue, onDeleted }) {
       await deleteVenue(request, venue.id, user.name);
       if (!dialog.current) return;
       dialog.current.close();
+      showToast(messages.venueDeleted);
       if (onDeleted) onDeleted(venue.id);
-      else
-        navigate("/manager/venues", {
-          replace: true,
-          state: { notice: messages.venueDeleted },
-        });
+      else navigate("/manager/venues", { replace: true });
     } catch (error) {
       throw new Error(messages.deletionUnclear(error.message), {
         cause: error,

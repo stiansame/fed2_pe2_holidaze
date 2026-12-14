@@ -90,6 +90,7 @@ const paths = {
   left: <path d="m15 18-6-6 6-6" />,
   right: <path d="m9 18 6-6-6-6" />,
   close: <path d="m6 6 12 12M6 18 18 6" />,
+  check: <path d="m5 12 5 5 9-10" />,
   search: (
     <>
       <circle cx="10" cy="10" r="7" />

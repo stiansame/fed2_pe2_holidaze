@@ -4,6 +4,7 @@ import { messages } from "../../constants/messages.js";
 import Loading from "../Loading.jsx";
 import BookingGroup from "./BookingGroup.jsx";
 import { useId, useState } from "react";
+import { useToast } from "../toast/ToastContext.js";
 import useSubmit from "../../hooks/useSubmit.js";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router-dom";
@@ -24,7 +25,8 @@ import Rating from "../venues/Rating.jsx";
  */
 export default function BookingsList({ upcomingOnly = false }) {
   const { user, request } = useAuth();
-  const { search, state } = useLocation();
+  const { search } = useLocation();
+  const showToast = useToast();
   const [cancelledIds, setCancelledIds] = useState([]);
   const {
     data: bookings,
@@ -34,7 +36,6 @@ export default function BookingsList({ upcomingOnly = false }) {
     queryKey: queryKeys.profileBookings(user.name),
     queryFn: ({ signal }) => getProfileBookings(request, user.name, { signal }),
   });
-  const [notice, setNotice] = useState(upcomingOnly ? "" : state?.notice || "");
 
   const groups = bookings
     ? groupBookings(
@@ -43,11 +44,6 @@ export default function BookingsList({ upcomingOnly = false }) {
     : null;
   return (
     <>
-      {notice && (
-        <p role="status" className="text-success">
-          {notice}
-        </p>
-      )}
       {!upcomingOnly && bookings?.length > 0 && (
         <p className="text-muted">
           Prices are estimates based on the venue’s current nightly rate.
@@ -97,7 +93,7 @@ export default function BookingsList({ upcomingOnly = false }) {
                     manage={!upcomingOnly}
                     onCancelled={(id) => {
                       setCancelledIds((current) => [...current, id]);
-                      setNotice(messages.bookingCancelled);
+                      showToast(messages.bookingCancelled);
                     }}
                   />
                 )}
