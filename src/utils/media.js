@@ -16,3 +16,23 @@ export function validMediaUrl(url) {
     return false;
   }
 }
+
+/**
+ * Requests an Unsplash photo at the given width as WebP/AVIF with quality 70.
+ * Other hosts and invalid URLs are returned unchanged.
+ * @param {string} url Image URL.
+ * @param {number} width Wanted width in pixels.
+ * @returns {string}
+ */
+export function sizedImage(url, width) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname !== "images.unsplash.com") return url;
+    parsed.searchParams.set("w", width);
+    parsed.searchParams.set("auto", "format");
+    parsed.searchParams.set("q", 70);
+    return parsed.href;
+  } catch {
+    return url;
+  }
+}

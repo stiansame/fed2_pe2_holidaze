@@ -31,8 +31,8 @@ const cellStyles = {
   edge: "bg-success font-bold text-surface",
   booked: "booked-night mx-0.5 rounded-md text-danger line-through",
   // Past nights and nights that would cross a booking share one muted look.
-  past: "mx-0.5 rounded-md text-calendar-past-text opacity-50",
-  unavailable: "mx-0.5 rounded-md text-calendar-past-text opacity-50",
+  past: "mx-0.5 rounded-md text-calendar-past-text",
+  unavailable: "mx-0.5 rounded-md text-calendar-past-text",
 };
 
 /**

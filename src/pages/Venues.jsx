@@ -379,10 +379,11 @@ function VenueMatches({ venues, onImageError }) {
       </p>
       {visible.length > 0 && (
         <div className="card-grid mt-6 gap-6 lg:grid-cols-3">
-          {visible.map((venue) => (
+          {visible.map((venue, index) => (
             <VenueCard
               key={venue.id}
               venue={venue}
+              priority={index < 3}
               onImageError={onImageError}
             />
           ))}

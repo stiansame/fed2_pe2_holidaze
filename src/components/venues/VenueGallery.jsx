@@ -99,7 +99,8 @@ export default function VenueGallery({ media = [], name, children, backLink }) {
                     <VenueImage
                       media={item}
                       name={item.alt || `${name}, photo ${index + 1}`}
-                      loading={index ? "lazy" : "eager"}
+                      priority={!index}
+                      width={1200}
                       className="relative aspect-square w-full rounded-lg"
                       imageClass="absolute inset-0 object-cover"
                     />
@@ -122,7 +123,8 @@ export default function VenueGallery({ media = [], name, children, backLink }) {
                 <VenueImage
                   media={photos[0]}
                   name={name}
-                  loading="eager"
+                  priority
+                  width={1200}
                   className={`h-64 rounded-lg ${photos.length > 1 ? "sm:h-full" : "sm:h-90"}`}
                 />
               </button>
@@ -141,6 +143,7 @@ export default function VenueGallery({ media = [], name, children, backLink }) {
                       <VenueImage
                         media={item}
                         name={`Photo ${index + 2} of ${name}`}
+                        width={1200}
                         className="h-28 rounded-lg sm:h-full"
                       />
                       {index === 2 && photos.length > 4 && (
@@ -194,6 +197,7 @@ export default function VenueGallery({ media = [], name, children, backLink }) {
                     media={photo}
                     name={name}
                     loading="eager"
+                    width={1600}
                     className="min-h-48 min-w-64 rounded-lg has-[>span]:min-h-64"
                     imageClass="!h-auto !w-auto max-h-[94dvh] max-w-[96vw] object-contain"
                   />
@@ -213,6 +217,7 @@ export default function VenueGallery({ media = [], name, children, backLink }) {
                       <VenueImage
                         media={item}
                         name={`${name}, photo ${index + 1}`}
+                        width={1600}
                         className="h-full w-full"
                         imageClass="object-contain"
                       />

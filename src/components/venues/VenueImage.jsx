@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { sizedImage } from "../../utils/media.js";
 
 /**
  * Displays a venue image or fallback and reports image failures when requested.
@@ -8,6 +9,8 @@ import { useState } from "react";
  * @param {string} [props.className] Additional styling classes.
  * @param {string} [props.imageClass] Classes applied to the image itself.
  * @param {string} [props.loading] Native image loading strategy.
+ * @param {boolean} [props.priority] Loads the image first, for the largest photo on the page.
+ * @param {number} [props.width=800] Width requested from image hosts that resize.
  * @param {Function} [props.onImageError] Reports a failed image.
  * @param {import('react').ReactNode} [props.fallback] Content shown for missing or failed images.
  * @returns {import('react').ReactNode}
@@ -18,6 +21,8 @@ export default function VenueImage({
   className = "h-50 rounded-t-lg",
   imageClass = "object-cover",
   loading = "lazy",
+  priority = false,
+  width = 800,
   onImageError,
   fallback = <span>Image not available</span>,
 }) {
@@ -29,9 +34,10 @@ export default function VenueImage({
     >
       {url && !failed ? (
         <img
-          src={url}
+          src={sizedImage(url, width)}
           alt={media.alt?.trim() || name}
-          loading={loading}
+          loading={priority ? "eager" : loading}
+          fetchPriority={priority ? "high" : undefined}
           onError={() => {
             setFailed(true);
             onImageError?.();
