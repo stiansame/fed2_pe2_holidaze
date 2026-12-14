@@ -4,7 +4,7 @@ import Rating from "./Rating.jsx";
 import Icon from "../Icon.jsx";
 import VenueImage from "./VenueImage.jsx";
 import { Link, useLocation } from "react-router-dom";
-import { formatLocation, formatVenuePrice } from "../../utils/venue.js";
+import { formatLocation, formatPrice } from "../../utils/venue.js";
 
 /**
  * Displays shared venue information and opens its detail page.
@@ -48,6 +48,16 @@ export default function VenueCard({ venue, onImageError, actions }) {
             </span>
             <Rating rating={venue.rating} />
           </div>
+          <p className="pill price-pill absolute bottom-3 left-3 gap-1 bg-surface/90 px-3 text-small font-bold text-text shadow-md backdrop-blur-sm">
+            {Number.isFinite(venue.price) ? (
+              <>
+                {formatPrice(venue.price)}
+                <span className="font-medium text-muted">/ night</span>
+              </>
+            ) : (
+              "Price not specified"
+            )}
+          </p>
         </div>
         <div className="grid items-start gap-2 p-4">
           <div className="min-w-0 space-y-2">
@@ -67,9 +77,6 @@ export default function VenueCard({ venue, onImageError, actions }) {
               <span className="truncate">{location}</span>
             </p>
           </div>
-          <p className="text-small font-semibold wrap-anywhere">
-            {formatVenuePrice(venue.price)}
-          </p>
         </div>
       </Link>
       {actions && (

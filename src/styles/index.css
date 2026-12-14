@@ -82,7 +82,7 @@
   /* Shared hover and focus treatment for cards that link as a whole. */
   .card-interactive {
     transition-property: translate, box-shadow;
-    @apply shadow-sm duration-200 hover:shadow-xl focus-within:shadow-xl motion-safe:hover:-translate-y-1 motion-safe:focus-within:-translate-y-1 motion-reduce:transition-none;
+    @apply shadow-sm duration-300 hover:shadow-[0_18px_36px_-14px_rgb(15_23_42/35%),0_4px_10px_-4px_rgb(15_23_42/12%)] focus-within:shadow-[0_18px_36px_-14px_rgb(15_23_42/35%),0_4px_10px_-4px_rgb(15_23_42/12%)] motion-safe:hover:-translate-y-1.5 motion-safe:focus-within:-translate-y-1.5 motion-reduce:transition-none;
   }
 
   /* Shared surface, border, spacing and safe area for mobile account and booking bars. */
@@ -274,6 +274,17 @@
 /* A restrained boost for listing and hero photos; text and badges stay unchanged. */
 .venue-photo {
   filter: saturate(1.08) contrast(1.04);
+}
+
+/* Listing photos zoom gently inside their frame while a card is hovered or focused. */
+@media (prefers-reduced-motion: no-preference) {
+  .card-interactive .venue-photo {
+    transition: scale 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .card-interactive:is(:hover, :focus-within) .venue-photo {
+    scale: 1.1;
+  }
 }
 
 /* Give all three logo panels the same looping timing and depth. */
