@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useSubmit from "../hooks/useSubmit.js";
 import { useNavigate, useParams } from "react-router-dom";
+import { useToast } from "../components/toast/ToastContext.js";
 import { useAuth } from "../auth/AuthContext.js";
 import { getEditableBooking, updateBooking } from "../api/bookings.js";
 import { getVenue } from "../api/venues.js";
@@ -66,6 +67,7 @@ export default function BookingEdit() {
 function BookingEditor({ booking, initialVenue }) {
   const { request, user } = useAuth();
   const navigate = useNavigate();
+  const showToast = useToast();
   const [venue, setVenue] = useState(initialVenue);
   const [stay, setStay] = useState(() => bookingDates(booking));
   const [reviewing, setReviewing] = useState(false);
@@ -81,10 +83,8 @@ function BookingEditor({ booking, initialVenue }) {
     );
     setVenue(result.venue);
     if (!result.booking) throw new Error(messages.bookingEditPriceChanged);
-    navigate("/bookings", {
-      replace: true,
-      state: { notice: messages.bookingUpdated },
-    });
+    showToast(messages.bookingUpdated);
+    navigate("/bookings", { replace: true });
   });
 
   const cancelAction = (

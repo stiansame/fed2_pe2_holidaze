@@ -5,6 +5,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { apiRequest } from "../api/client.js";
 import { useAuth } from "../auth/AuthContext.js";
 import FieldError from "../components/FieldError.jsx";
+import { useToast } from "../components/toast/ToastContext.js";
 
 const inputClass =
   "mt-2 h-11 w-full rounded-lg border border-border bg-surface px-3";
@@ -19,6 +20,7 @@ export default function AuthForm({ register = false }) {
   const { user, notice, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const showToast = useToast();
   const { submit, pending, error } = useSubmit(authenticate);
   const [fieldErrors, setFieldErrors] = useState({});
   const from = location.state?.from;
@@ -51,13 +53,8 @@ export default function AuthForm({ register = false }) {
             venueManager: values.get("venueManager") === "on",
           },
         });
-        navigate("/login", {
-          replace: true,
-          state: {
-            from,
-            registered: true,
-          },
-        });
+        showToast(messages.accountCreated);
+        navigate("/login", { replace: true, state: { from } });
       } else {
         await login(credentials);
         navigate(destination, {
@@ -86,9 +83,9 @@ export default function AuthForm({ register = false }) {
           ? "Your next stay starts here."
           : "Log in to manage your stays."}
       </p>
-      {!register && (notice || location.state?.registered) && (
+      {!register && notice && (
         <p role="status" className="mt-4">
-          {location.state?.registered ? messages.accountCreated : notice}
+          {notice}
         </p>
       )}
       <form

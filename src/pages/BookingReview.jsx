@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import useSubmit from "../hooks/useSubmit.js";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.js";
+import { useToast } from "../components/toast/ToastContext.js";
 import { venueOptions } from "../api/venueQueries.js";
 import { createBooking } from "../api/bookings.js";
 import { stayFromSearch, staySummary } from "../utils/availability.js";
@@ -32,6 +33,7 @@ export default function BookingReview() {
 function Review({ id, search }) {
   const { request } = useAuth();
   const navigate = useNavigate();
+  const showToast = useToast();
   const [reviewedVenue, setVenue] = useState(null);
   const [uncertain, setUncertain] = useState(false);
   const {
@@ -58,6 +60,7 @@ function Review({ id, search }) {
       const result = await createBooking(request, id, stay, venue.price);
       setVenue(result.venue);
       if (!result.booking) throw new Error(messages.bookingPriceChanged);
+      showToast(messages.reservationSaved);
       navigate(
         `/bookings/${encodeURIComponent(result.booking.id)}/confirmation`,
         { replace: true },

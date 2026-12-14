@@ -51,6 +51,8 @@ export const messages = {
   bookingUpdated: "Booking updated.",
   bookingCancelled: "Booking cancelled.",
   venueDeleted: "Venue deleted.",
+  venueCreated: "Venue created.",
+  venueUpdated: "Venue updated.",
   profileUpdated: "Profile updated.",
   reservationSaved: "Your reservation is saved.",
   bookingPriceChanged:

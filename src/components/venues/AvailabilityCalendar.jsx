@@ -23,6 +23,42 @@ const fullDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+// Night styles shared by the date cells and the legend, so the two always match.
+const cellStyles = {
+  available: "text-text hover:bg-tint",
+  selected: "bg-success/15 font-semibold text-success",
+  booked: "bg-danger/10 text-danger",
+  past: "bg-calendar-past text-calendar-past-text line-through",
+  unavailable: "bg-border/50 text-muted",
+};
+
+/**
+ * Shows each calendar state as a small date box with its name.
+ * @param {object} props Component props.
+ * @param {[string, string, string][]} props.items Label, cellStyles key and extra box classes.
+ * @returns {import('react').ReactNode}
+ */
+function CalendarLegend({ items }) {
+  return (
+    <ul
+      aria-label="Calendar legend"
+      className="flex flex-wrap gap-x-4 gap-y-2 text-caption text-text"
+    >
+      {items.map(([label, state, extra]) => (
+        <li key={label} className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className={`flex size-7 items-center justify-center rounded text-caption ${cellStyles[state]} ${extra}`}
+          >
+            12
+          </span>
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Displays availability and selects a stay, or presents a saved booking read-only.
  * @param {object} props Component props.
@@ -235,17 +271,19 @@ export default function AvailabilityCalendar({
                 ? Boolean(from && to && date >= from && date < to)
                 : date === from || date === to || (date > from && date < to);
               const stateClass =
-                readOnly && selected
-                  ? "bg-success/15 font-semibold text-success"
-                  : past
-                    ? "bg-calendar-past text-calendar-past-text line-through"
-                    : booked
-                      ? "bg-danger/10 text-danger"
-                      : selected
-                        ? "bg-success/15 font-semibold text-success"
-                        : disabled
-                          ? "bg-border/50 text-muted"
-                          : "text-text hover:bg-tint";
+                cellStyles[
+                  readOnly && selected
+                    ? "selected"
+                    : past
+                      ? "past"
+                      : booked
+                        ? "booked"
+                        : selected
+                          ? "selected"
+                          : disabled
+                            ? "unavailable"
+                            : "available"
+                ];
               return (
                 <button
                   type="button"
@@ -262,12 +300,31 @@ export default function AvailabilityCalendar({
               );
             })}
           </div>
+          <CalendarLegend
+            items={
+              readOnly
+                ? [
+                    ["This booking", "selected", "ring-1 ring-success"],
+                    ["Other bookings", "booked", ""],
+                    ["Past", "past", ""],
+                  ]
+                : [
+                    ["Available", "available", "ring-1 ring-inset ring-border"],
+                    ["Selected", "selected", "ring-2 ring-inset ring-success"],
+                    ["Booked", "booked", ""],
+                    ["Past", "past", ""],
+                    ...(from && !to
+                      ? [["Not available for this stay", "unavailable", ""]]
+                      : []),
+                  ]
+            }
+          />
           <p
             className={`${compact ? "hidden lg:block " : ""}text-caption text-muted`}
           >
             {readOnly
-              ? "Green: this booking · Red: other bookings · Grey: past. Check-out dates are not included in booked nights."
-              : "Grey: past · Red: booked nights · Green: selected. Checkout is allowed on the next booking’s check-in date."}
+              ? "Check-out dates are not included in booked nights."
+              : "Checkout is allowed on the next booking’s check-in date."}
           </p>
           {readOnly && dates}
           {!readOnly && (

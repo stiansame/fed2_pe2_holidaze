@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.js";
+import { useToast } from "../components/toast/ToastContext.js";
+import { messages } from "../constants/messages.js";
 import { getOwnVenue, updateVenue } from "../api/venues.js";
 import Loading from "../components/Loading.jsx";
 import VenueForm from "../components/venues/VenueForm.jsx";
@@ -18,6 +20,7 @@ export default function EditVenue() {
   const { id } = useParams();
   const { user, request } = useAuth();
   const navigate = useNavigate();
+  const showToast = useToast();
   const {
     data: venue,
     error,
@@ -50,8 +53,9 @@ export default function EditVenue() {
           onCancel={() => navigate(-1)}
           onSave={async (form) => {
             const updated = await updateVenue(request, id, user.name, form);
-            if (active.current)
-              navigate(`/venues/${encodeURIComponent(updated.id)}`, {
+            if (!active.current) return;
+            showToast(messages.venueUpdated);
+            navigate(`/venues/${encodeURIComponent(updated.id)}`, {
                 replace: true,
               });
           }}

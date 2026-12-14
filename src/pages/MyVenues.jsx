@@ -5,7 +5,7 @@ import { messages } from "../constants/messages.js";
 import Loading from "../components/Loading.jsx";
 import SectionHeading from "../components/account/SectionHeading.jsx";
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import VenueCard from "../components/venues/VenueCard.jsx";
 import Icon from "../components/Icon.jsx";
 import VenueOwnerActions from "../components/venues/VenueOwnerActions.jsx";
@@ -15,9 +15,6 @@ import VenueOwnerActions from "../components/venues/VenueOwnerActions.jsx";
  * @returns {import('react').ReactNode}
  */
 export default function MyVenues() {
-  const location = useLocation();
-  const { state } = location;
-  const [notice, setNotice] = useState(state?.notice || "");
   const [expanded, setExpanded] = useState(false);
   const [deletedIds, setDeletedIds] = useState([]);
   const { data, error, refetch } = useManagerVenues();
@@ -50,11 +47,6 @@ export default function MyVenues() {
         <p className="text-muted">Your listed places, newest first.</p>
       </div>
       <div className="account-section">
-        {notice && (
-          <p role="status" className="text-success">
-            {notice}
-          </p>
-        )}
         {error ? (
           <div role="alert" className="space-y-3">
             <p>
@@ -81,7 +73,6 @@ export default function MyVenues() {
                       venue={venue}
                       onDeleted={(id) => {
                         setDeletedIds((values) => [...values, id]);
-                        setNotice(messages.venueDeleted);
                       }}
                     />
                   }

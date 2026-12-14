@@ -17,6 +17,7 @@ import ManagerOverview from "../components/account/ManagerOverview.jsx";
 import AccountStats from "../components/account/AccountStats.jsx";
 import { guestSummary } from "../utils/bookings.js";
 import FieldError from "../components/FieldError.jsx";
+import { useToast } from "../components/toast/ToastContext.js";
 
 /**
  * Combines the signed-in profile, role-appropriate statistics and upcoming personal stays.
@@ -62,7 +63,7 @@ export default function Profile() {
 function ProfileCard() {
   const { user, profile, setProfile, request, becomeManager } = useAuth();
   const [editing, setEditing] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const showToast = useToast();
   const {
     run: enableManager,
     pending,
@@ -105,7 +106,6 @@ function ProfileCard() {
               aria-label="Edit profile"
               title="Edit profile"
               onClick={() => {
-                setSaved(false);
                 setError("");
                 setEditing(true);
               }}
@@ -150,7 +150,7 @@ function ProfileCard() {
                 onSave={(data) => {
                   setProfile(data);
                   setEditing(false);
-                  setSaved(true);
+                  showToast(messages.profileUpdated);
                 }}
               />
             ) : (
@@ -158,11 +158,6 @@ function ProfileCard() {
                 <p className="whitespace-pre-line text-muted wrap-anywhere">
                   {profile.bio?.trim() || "No bio yet."}
                 </p>
-                {saved && (
-                  <p role="status" className="text-success">
-                    {messages.profileUpdated}
-                  </p>
-                )}
 
                 {!user.venueManager && (
                   <div className="space-y-4 border-t border-border pt-5">

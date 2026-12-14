@@ -386,3 +386,17 @@
 .site-shell label:has(> select) {
   border-color: var(--color-control-border);
 }
+
+/* Slide the shared success toast in, unless the user prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 200ms ease-out;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
