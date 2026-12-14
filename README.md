@@ -6,6 +6,10 @@ Browse and search accommodation, check availability and manage bookings. Venue m
 
 For _Portfolio 2_ the project was improved based on the examiner's feedback, and the venue cards, booking card and calendar got a visual upgrade on top. The graded version is kept as it was, so both can be compared.
 
+| Before | After |
+| --- | --- |
+| ![Venue list on the graded site](readme/before-venues.jpg) | ![Venue list on the improved site](readme/after-venues.jpg) |
+
 | Version | Live site | Code |
 | --- | --- | --- |
 | Improved (`main`) | [holidaze-v2-stiansame](https://holidaze-v2-stiansame.netlify.app/) | [main](https://github.com/stiansame/fed2_pe2_holidaze) |
@@ -183,7 +187,19 @@ The examiner's feedback asked for one shared toast for success messages and a cl
 | **3.** Calendar with one connected stay and striped booked nights | <sub>_Not from the feedback._ The selected nights were separate boxes, and booked nights were only told apart by colour.</sub> | <sub>The selected stay is drawn as one connected band, with the first and last night filled. Booked nights are striped and struck through as well as red, so they do not rely on colour alone. Past nights and nights that would cross a booking share one muted look, with no strike-through and no background.</sub> | [315a003](https://github.com/stiansame/fed2_pe2_holidaze/commit/315a003) |
 | **4.** Booking card that stands out | <sub>_Not from the feedback._ The booking card on the venue page looked like the rest of the page.</sub> | <sub>On desktop the price header has a blue gradient, the card a soft deep shadow, and the header shows the rating, how many guests fit and the city. A line under it says the booking can be changed or cancelled any time before check-in.</sub> | [f50f1fd](https://github.com/stiansame/fed2_pe2_holidaze/commit/f50f1fd) |
 | **5.** Venue cards: price pill, photo zoom and a clearer lift | <sub>_Not from the feedback._ The price was a line of text under the title, and the hover effect was hard to notice.</sub> | <sub>The price per night is a pill in the lower left corner of the photo. On hover or focus the photo zooms to 110 % inside its frame and the card lifts 6 px with a deeper shadow. Both effects are off for users who prefer reduced motion.</sub> | [cd0299f](https://github.com/stiansame/fed2_pe2_holidaze/commit/cd0299f) |
-| **6.** Faster loading and better SEO | <sub>_Not from the feedback._ My own Lighthouse run showed slow loading of the largest photo, layout shifts while lists loaded and a missing `robots.txt`.</sub> | <sub>Added `robots.txt`. The first venue photos load first and every photo is requested at the size it is shown. Fonts are served from the site itself instead of Google Fonts. The main area keeps a stable height so the footer does not jump, pages load as separate files the first time they are opened, and built files are cached for a year.</sub> | TBD |
+| **6.** Faster loading and better SEO | <sub>_Not from the feedback._ My own Lighthouse run showed slow loading of the largest photo, layout shifts while lists loaded and a missing `robots.txt`.</sub> | <sub>Added `robots.txt`. The first venue photos load first and every photo is requested at the size it is shown. Fonts are served from the site itself instead of Google Fonts. The main area keeps a stable height so the footer does not jump, pages load as separate files the first time they are opened, and built files are cached for a year. A past date in the calendar was too faint and failed the contrast check, so it no longer fades.</sub> | [2859fe6](https://github.com/stiansame/fed2_pe2_holidaze/commit/2859fe6) |
+
+## 📊 Measurements
+
+Lighthouse (mobile, median of 3 runs) and WAVE, on the graded site and on the improved site. P = performance, A = accessibility, BP = best practices. Both were measured logged out on 14 December 2026. Each tool used the same venue on both sites, but Lighthouse and WAVE used two different venues.
+
+| Page | Before: P / A / BP / SEO | Before: WAVE errors | After: P / A / BP / SEO | After: WAVE errors |
+| --- | --- | --- | --- | --- |
+| Home | 76 / 100 / 100 / 92 | 0 | 85 / 100 / 100 / 100 | 0 |
+| Venues | 61 / 100 / 100 / 92 | 0 | 83 / 100 / 100 / 100 | 0 |
+| Venue | 76 / 100 / 100 / 92 | 0 | 90 / 100 / 100 / 100 | 0 |
+
+Performance went up on every page and SEO from 92 to 100 after improvement 6. Before improvement 6, WAVE found one contrast error on the venue page, a faded past date in the calendar. It is fixed, so WAVE finds no errors on any page.
 
 ## 🎨 Design and resources
 
